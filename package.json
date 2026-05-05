@@ -1,0 +1,69 @@
+{
+  "name": "@lakescape/costbook-parser",
+  "version": "0.1.0",
+  "description": "Open-source parser for Craftsman National Construction Estimator (and other cost-book PDFs). Extracts material/labor/equipment line items into structured JSON or CSV. MIT-licensed. Built by InsightEngine.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "costbook-parse": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./parsers/craftsman": {
+      "types": "./dist/parsers/craftsman.d.ts",
+      "import": "./dist/parsers/craftsman.js"
+    }
+  },
+  "files": [
+    "dist",
+    "schema",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "npm run build",
+    "test": "node --test --import=tsx test/**/*.test.ts",
+    "lint": "tsc --noEmit -p tsconfig.json"
+  },
+  "keywords": [
+    "construction",
+    "estimating",
+    "cost-book",
+    "rsmeans",
+    "craftsman",
+    "national-construction-estimator",
+    "pdf-parser",
+    "csi-masterformat",
+    "contractor-tools",
+    "bid-builder"
+  ],
+  "author": "Nathan Menkin <nate@atxlakescapes.com> (https://insightengine.io)",
+  "license": "MIT",
+  "homepage": "https://github.com/Lakescape/costbook-parser",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lakescape/costbook-parser.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Lakescape/costbook-parser/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.4.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

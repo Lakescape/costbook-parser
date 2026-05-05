@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Lakescape/costbook-parser/blob/main/schema/cost-code.schema.json",
+  "title": "CostCode",
+  "description": "Normalized cost-code record produced by @lakescape/costbook-parser. Compatible with InsightEngine cost_codes table schema.",
+  "type": "object",
+  "required": [
+    "code",
+    "category",
+    "service_type",
+    "description",
+    "unit",
+    "base_cost_cents",
+    "markup_percentage",
+    "source"
+  ],
+  "properties": {
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]+-[A-Z]+-[A-Z]+-[0-9]{3,}$",
+      "description": "Stable identifier following pattern {SERVICE}-{CATEGORY}-{MATERIAL}-{SEQ}, e.g. 'DOCK-MAT-WOOD-001'."
+    },
+    "category": {
+      "type": "string",
+      "enum": ["material", "labor", "equipment"],
+      "description": "Cost category. Drives markup defaults and downstream bid-line semantics."
+    },
+    "service_type": {
+      "type": "string",
+      "description": "Service grouping (e.g., 'dock_repair', 'concrete', 'general'). Derived from cost-book section."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable item description as printed in the cost book."
+    },
+    "unit": {
+      "type": "string",
+      "description": "Unit of measure as printed in the cost book (LF, SF, EA, BF, CY, TON, etc.)."
+    },
+    "base_cost_cents": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Base cost in INTEGER CENTS (never floats). Multiply printed dollar value by 100."
+    },
+    "markup_percentage": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Default markup percentage (0-100). Material defaults 25, labor defaults 0."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Source attribution (e.g., '2026 National Construction Estimator')."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Free-form notes (craft, manhours/unit, etc.)."
+    }
+  },
+  "additionalProperties": false
+}
